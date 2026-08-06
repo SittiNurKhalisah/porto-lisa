@@ -13,12 +13,12 @@ const Project = ({ title, description, image, techStack, repoLink, isPrivate, is
     const [showModal, setShowModal] = useState(false);
 
     return (
-        <div className="bg-white  overflow-hidden shadow-sm hover:border hover:border-gray-200 duration-300 flex flex-col">
+        <div 
+            className="bg-white overflow-hidden shadow-sm hover:border hover:border-gray-200 duration-300 flex flex-col cursor-pointer"
+            onClick={() => setShowModal(true)}
+        >
             {/* Image Container - Fixed height */}
-            <div
-                className="relative h-48 cursor-pointer"
-                onClick={() => setShowModal(true)}
-            >
+            <div className="relative h-48">
                 <img
                     src={image}
                     alt={title}
@@ -62,7 +62,10 @@ const Project = ({ title, description, image, techStack, repoLink, isPrivate, is
                     <div className="pt-4 border-t border-gray-100 flex gap-x-4">
                         <a
                             href={repoLink}
-                            onClick={handleRepoClick}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                handleRepoClick(e);
+                            }}
                             target="_blank"
                             rel="noopener noreferrer"
                             className={`inline-flex items-center font-medium ${isPrivate ? 'text-gray-400 cursor-not-allowed' : 'hover:text-blue-800'}`}
@@ -85,6 +88,7 @@ const Project = ({ title, description, image, techStack, repoLink, isPrivate, is
                         {isLive && (
                             <a
                                 href={url}
+                                onClick={(e) => e.stopPropagation()}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center font-medium hover:text-blue-800"
@@ -108,27 +112,85 @@ const Project = ({ title, description, image, techStack, repoLink, isPrivate, is
                     </div>
                 </div>
             </div>
-            {/* Image Modal */}
+            {/* Project Modal */}
             {showModal && (
                 <div
-                    className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
-                    onClick={() => setShowModal(false)}
+                    className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 cursor-default"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        setShowModal(false);
+                    }}
                 >
                     <div
-                        className="relative max-w-4xl max-h-[90vh] bg-white rounded-lg overflow-hidden"
+                        className="relative w-full max-w-4xl max-h-[90vh] bg-white rounded-lg overflow-y-auto flex flex-col"
                         onClick={e => e.stopPropagation()}
                     >
                         <button
-                            className="absolute top-4 right-4 text-white bg-black/50 rounded-full p-2 hover:bg-black/70"
+                            className="absolute top-4 right-4 text-gray-500 bg-white rounded-full p-2 hover:bg-gray-100 z-10 shadow-sm"
                             onClick={() => setShowModal(false)}
                         >
                             ✕
                         </button>
-                        <img
-                            src={image}
-                            alt={title}
-                            className="w-full h-full object-contain"
-                        />
+                        
+                        <div className="w-full shrink-0">
+                            <img
+                                src={image}
+                                alt={title}
+                                className="w-full h-64 md:h-96 object-cover"
+                            />
+                        </div>
+
+                        <div className="p-6 md:p-8 flex-grow">
+                            <h2 className="text-3xl font-bold mb-4 text-gray-800">{title}</h2>
+                            
+                            <div className="flex flex-wrap gap-2 mb-6">
+                                {techStack.map((tech, index) => (
+                                    <span
+                                        key={index}
+                                        className="px-3 py-1 bg-gray-50 text-gray-600 text-sm font-medium rounded-full border border-gray-100 flex items-center gap-1"
+                                    >
+                                        <img
+                                            src={tech.icon}
+                                            alt={tech.name}
+                                            className="w-4 h-4"
+                                        />
+                                        {tech.name}
+                                    </span>
+                                ))}
+                            </div>
+
+                            <p className="text-gray-600 text-lg leading-relaxed mb-8 whitespace-pre-wrap">
+                                {description}
+                            </p>
+
+                            <div className="flex flex-wrap gap-4 border-t border-gray-100 pt-6">
+                                <a
+                                    href={repoLink}
+                                    onClick={handleRepoClick}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`inline-flex items-center font-medium px-6 py-3 rounded-lg border ${isPrivate ? 'text-gray-400 bg-gray-50 cursor-not-allowed' : 'text-white bg-gray-900 hover:bg-gray-800 transition-colors'}`}
+                                >
+                                    View Repository
+                                    <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                    </svg>
+                                </a>
+                                {isLive && (
+                                    <a
+                                        href={url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center font-medium px-6 py-3 rounded-lg border border-gray-900 text-gray-900 hover:bg-gray-50 transition-colors"
+                                    >
+                                        View Live
+                                        <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                        </svg>
+                                    </a>
+                                )}
+                            </div>
+                        </div>
                     </div>
                 </div>
             )}

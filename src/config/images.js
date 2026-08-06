@@ -1,5 +1,5 @@
 
-import me from '../assets/images/me.jpg';
+import me from '../assets/images/me.png';
 import sekolah from '../assets/images/sekolah.png';
 import sidik from '../assets/images/sidik.png';
 import tambol from '../assets/images/tambol.svg';

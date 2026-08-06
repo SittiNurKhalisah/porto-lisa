@@ -1,7 +1,16 @@
 export const formatRelativeTime = (dateString) => {
-    const date = new Date(dateString.replace(' ', 'T'));
+    // Replace '-' with '/' for better cross-browser compatibility (e.g. Safari)
+    const date = new Date(dateString.replace(/-/g, '/'));
     const now = new Date();
+    
+    if (isNaN(date.getTime())) return "Tanggal tidak valid";
+
     const diffInSeconds = Math.floor((now - date) / 1000);
+
+    // Jika waktu di masa depan
+    if (diffInSeconds < 0) {
+        return "Akan datang";
+    }
 
     const intervals = {
         tahun: 31536000,

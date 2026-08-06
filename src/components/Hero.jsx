@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import me from '../assets/images/me.jpg';
+import me from '../assets/images/me.png';
 import { motion } from 'framer-motion';
 
 const Hero = () => {
@@ -21,7 +21,7 @@ const Hero = () => {
                   transition={{ duration: 0.6, delay: 0.4 }}
                   className="text-5xl font-medium"
                >
-                  STUDENT & TECH ENTHUSIAST
+                  LIFELONG LEARNER & TECH ENTHUSIAST
                </motion.h1>
                <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -41,7 +41,7 @@ const Hero = () => {
             >
                <img
                   src={me}
-                  className="mt-8 mx-auto rounded-lg w-96 h-80 object-cover relative z-10 cursor-grab"
+                  className="mt-8 mx-auto rounded-lg w-96 h-auto object-contain relative z-10 cursor-grab"
                   draggable="false"
                />
             </motion.div>
