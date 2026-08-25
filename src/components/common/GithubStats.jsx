@@ -2,7 +2,7 @@ import GitHubCalendar from 'react-github-calendar';
 import { useState } from 'react';
 
 export default function GithubStats({
-    username = "abdulrahemfaqih",
+    username = "SittiNurKhalisah",
     colorScheme = 'light',
     fontSize = 14,
     blockSize = 15,

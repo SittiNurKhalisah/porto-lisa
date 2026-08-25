@@ -18,7 +18,7 @@ const Projects = () => {
                 <div className="flex items-center justify-between">
                     {/* <h2 className="text-2xl font-semibold text-gray-800 mb-6">GitHub Contributions</h2> */}
                     <GithubStats
-                        username="abdulrahemfaqih"
+                        username="SittiNurKhalisah"
                         colorScheme="light"
                         fontSize={14}
                         blockSize={19}  // Memperbesar ukuran block

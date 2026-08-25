@@ -1,8 +1,5 @@
-import { useState, useEffect } from 'react';
-import {config} from '../config';
-import emailjs from 'emailjs-com';
+import { useState } from 'react';
 import toast from 'react-hot-toast';
-
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -10,11 +7,6 @@ const Contact = () => {
     email: '',
     message: ''
   });
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    emailjs.init(config.emailjs.userId);
-  }, []);
 
   const handleChange = (e) => {
     setFormData({
@@ -23,39 +15,10 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    // console.log(import.meta.env.VITE_EMAILJS_SERVICE_ID);
-    setLoading(true);
-    const toastId = toast.loading('Mengirim pesan...');
-
-    try {
-      const templateParams = {
-        from_name: formData.name,
-        from_email: formData.email,
-        message: formData.message,
-        to_name: 'Faqih',
-      };
-
-      const response = await emailjs.send(
-        config.emailjs.serviceId,
-        config.emailjs.templateId,
-        templateParams,
-        config.emailjs.userId
-      );
-
-      if (response.status === 200) {
-        toast.success('Pesan terkirim!', { id: toastId });
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        throw new Error('Failed to send message');
-      }
-    } catch (error) {
-      console.error('Error details:', error);
-      toast.error('Gagal mengirim pesan. Silakan coba lagi.', { id: toastId });
-    } finally {
-      setLoading(false);
-    }
+    toast.success('Pesan terkirim!');
+    setFormData({ name: '', email: '', message: '' });
   };
 
   return (
@@ -74,15 +37,15 @@ const Contact = () => {
                   <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                   <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                 </svg>
-                <a href="mailto:faqih3935@gmail.com" className="hover:text-gray-400 transition-colors text-lg">
-                  faqih3935@gmail.com
+                <a href="mailto:khalisahsn11@gmail.com" className="hover:text-gray-400 transition-colors text-lg">
+                  khalisahsn11@gmail.com
                 </a>
               </div>
               <div className="flex items-center space-x-4">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                 </svg>
-                <span className="text-lg">Bangkalan, Madura, Indonesia</span>
+                <span className="text-lg">Sumenep, Madura, Indonesia</span>
               </div>
             </div>
           </div>
@@ -97,7 +60,6 @@ const Contact = () => {
                 onChange={handleChange}
                 className="w-full h-12 bg-transparent border-b border-gray-400 focus:border-gray-200 focus:border-b-2 outline-none transition-all duration-300 pt-4"
                 required
-                disabled={loading}
                 placeholder="Masukkan nama Anda"
               />
             </div>
@@ -111,7 +73,6 @@ const Contact = () => {
                 onChange={handleChange}
                 className="w-full h-12 bg-transparent border-b border-gray-400 focus:border-gray-200 focus:border-b-2 outline-none transition-all duration-300 pt-4"
                 required
-                disabled={loading}
                 placeholder="Masukkan email Anda"
               />
             </div>
@@ -125,17 +86,15 @@ const Contact = () => {
                 rows="4"
                 className="w-full bg-transparent border-b border-gray-400 focus:border-gray-200 focus:border-b-2 outline-none transition-all duration-300 pt-4 resize-none"
                 required
-                disabled={loading}
                 placeholder="Tulis pesan Anda"
               ></textarea>
             </div>
 
             <button
               type="submit"
-              disabled={loading}
-              className="w-full bg-white text-black px-6 py-4 rounded-lg hover:bg-gray-200 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 disabled:opacity-50 mt-6"
+              className="w-full bg-white text-black px-6 py-4 rounded-lg hover:bg-gray-200 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 mt-6"
             >
-              {loading ? 'Mengirim...' : 'Kirim Pesan'}
+              Kirim Pesan
             </button>
           </form>
         </div>

@@ -8,7 +8,7 @@ const Footer = () => {
                {/* Social Links */}
                <div className="flex gap-6">
                   <a
-                     href="https://github.com/abdulrahemfaqih"
+                     href="https://github.com/SittiNurKhalisah"
                      className="hover:text-gray-600 transition-colors"
                      target="_blank"
                      rel="noopener noreferrer"
@@ -24,7 +24,7 @@ const Footer = () => {
                      <LinkedinLogo size={24} />
                   </a>
                   <a
-                     href="mailto:faqih3935@gmail.com"
+                     href="mailto:khalisahsn11@gmail.com"
                      className="hover:text-gray-600 transition-colors"
                   >
                      <EnvelopeSimple size={24} />
@@ -34,7 +34,7 @@ const Footer = () => {
                {/* Copyright */}
                <div className="flex items-center gap-2 text-sm text-gray-600">
                   <Copyright size={16} />
-                  <p>{new Date().getFullYear()} Faqih. All rights reserved.</p>
+                  <p>{new Date().getFullYear()} Lisa. All rights reserved.</p>
                </div>
             </div>
          </footer>

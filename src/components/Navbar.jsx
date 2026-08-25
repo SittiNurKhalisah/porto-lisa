@@ -101,7 +101,7 @@ const Navbar = () => {
                      className={`text-3xl md:text-5xl font-bold ${isContactSection && isHomePage ? 'text-white' : 'text-black'
                         }`}
                   >
-                     FAQIH
+                     LISA
                   </Link>
 
                   {/* Desktop Menu */}
@@ -109,7 +109,6 @@ const Navbar = () => {
                      {renderMenuItem('section', 'about', 'ABOUT')}
                      {renderMenuItem('section', 'experience', 'EXPERIENCE')}
                      {renderMenuItem('section', 'projects', 'PROJECT')}
-                     {renderMenuItem('section', 'blog', 'BLOG')}
                      {renderMenuItem('section', 'contact', 'CONTACT')}
                   </div>
 
@@ -118,12 +117,12 @@ const Navbar = () => {
                      <a
                         className={`text-xl font-medium flex items-center space-x-2 ${isContactSection && isHomePage ? 'relative-hover-effect-white' : 'relative-hover-effect'
                            }`}
-                        href="https://github.com/abdulrahemfaqih"
+                        href="https://github.com/SittiNurKhalisah"
                         target="_blank"
                         rel="noreferrer"
                      >
                         <GithubLogo size={32} />
-                        <p>abdulrahemfaqih</p>
+                        <p>SittiNurKhalisah</p>
                      </a>
                   </div>
 
@@ -146,18 +145,17 @@ const Navbar = () => {
                   {renderMenuItem('section', 'about', 'ABOUT')}
                   {renderMenuItem('section', 'experience', 'EXPERIENCE')}
                   {renderMenuItem('section', 'projects', 'PROJECTS')}
-                  {renderMenuItem('section', 'blog', 'BLOG')}
                   {renderMenuItem('section', 'contact', 'CONTACT')}
 
                   <a
                      className={`text-xl font-medium flex items-center space-x-2 ${isContactSection && isHomePage ? 'relative-hover-effect-white' : 'relative-hover-effect'
                         }`}
-                     href="https://github.com/abdulrahemfaqih"
+                     href="https://github.com/SittiNurKhalisah"
                      target="_blank"
                      rel="noreferrer"
                   >
                      <GithubLogo size={32} />
-                     <p>abdulrahemfaqih</p>
+                     <p>SittiNurKhalisah</p>
                   </a>
                </div>
             </div>

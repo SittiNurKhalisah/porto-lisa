@@ -4,7 +4,7 @@ import {
    Gear,
    Layout
 } from "@phosphor-icons/react";
-import cvFile from '../assets/cv/cv-abdulrahemfaqih.pdf';
+// import cvFile from '../assets/cv/cv-abdulrahemfaqih.pdf';
 import skills from '../data/SkillsData';
 
 const About = () => {
@@ -17,13 +17,14 @@ const About = () => {
          {/* About Description */}
          <div className="max-w-3xl mb-5">
             <p className="text-lg leading-relaxed text-gray-800 text-">
-               Halo, nama saya Abdul Rahem Faqih, biasa dipanggil Faqih. Saya adalah seorang Web Developer dengan fokus pada pengembangan aplikasi modern dan responsif. Berbekal gelar di bidang Informatika dan pengalaman dalam full-stack development, saya senang mengeksplorasi teknologi baru untuk menciptakan solusi digital yang efisien. Saya aktif mengerjakan berbagai proyek personal maupun kolaboratif, dan saat ini sangat terbuka untuk peluang proyek baru atau kerja sama.
+               Halo, nama saya Sitti Nur Khalisah, biasa dipanggil Lisa. Saya adalah seorang Web Developer dengan fokus pada pengembangan aplikasi modern dan responsif. Berbekal gelar di bidang Informatika dan pengalaman dalam full-stack development, saya senang mengeksplorasi teknologi baru untuk menciptakan solusi digital yang efisien. Saya aktif mengerjakan berbagai proyek personal maupun kolaboratif, dan saat ini sangat terbuka untuk peluang proyek baru atau kerja sama.
             </p>
          </div>
          <div className="mb-16">
             <a
-               href={cvFile}
+               href="#"
                target="_blank"
+               rel="noreferrer"
                className="text-sm inline-flex items-center px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors"
             >
                Download CV
