@@ -1,5 +1,7 @@
 import puskesmas from "../assets/images/puskesmas.png";
 import rencana from "../assets/images/rencana.png";
+import rencana from "../assets/images/TK.png";
+
 
 const projectData = [
   {
@@ -44,6 +46,39 @@ const projectData = [
         name: "Bootstrap",
         icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-original.svg",
       },
+    ],
+    // repoLink: "https://github.com/abdulrahemfaqih/rencana-studi",
+     repoLink: "#",
+     isPrivate: true,
+     url: "",
+     isLive: false,
+  },
+  {
+    title: "Sistem Absensi TK",
+    description:
+      "Sistem Absensi TK Al-Hasan merupakan aplikasi web berbasis peran (role-based) yang dirancang untuk membantu sekolah mengelola kehadiran siswa secara digital sebagai pengganti pencatatan manual. Sistem ini digunakan oleh tiga jenis pengguna, yaitu Admin, Guru, dan Orang Tua, dengan akses dan tampilan yang disesuaikan dengan kebutuhan masing-masing. Fitur utama meliputi pencatatan kehadiran harian siswa dengan status Hadir, Sakit, Izin, dan Alpha, pengelolaan data siswa, kelas, dan guru, rekap serta laporan kehadiran berdasarkan periode tertentu dengan fitur ekspor CSV, pengumuman sekolah, dan pendaftaran akun mandiri bagi orang tua yang terhubung dengan data anak. Selain itu, sistem dilengkapi dashboard statistik *real-time* untuk memantau tingkat kehadiran harian dan bulanan.",
+    image: rencana,
+    techStack: [
+          {
+      name: "JavaScript",
+      icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg",
+    },
+    {
+      name: "Node.js",
+      icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg",
+    },
+    {
+      name: "Express.js",
+      icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg",
+    },
+    {
+      name: "CSS",
+      icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg",
+    },
+    {
+      name: "SQL",
+      icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg",
+    },
     ],
     // repoLink: "https://github.com/abdulrahemfaqih/rencana-studi",
      repoLink: "#",
